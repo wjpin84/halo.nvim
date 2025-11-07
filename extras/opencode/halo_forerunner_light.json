@@ -1,0 +1,239 @@
+{
+  "$schema": "https://opencode.ai/theme.json",
+  "defs": {
+    "base": "#eff3f8",
+    "blue": "#4888c4",
+    "crust": "#dfe3e8",
+    "error": "#c73838",
+    "flamingo": "#ba7878",
+    "green": "#3d9a3d",
+    "hint": "#2a8e8e",
+    "info": "#4888c4",
+    "lavender": "#7090c4",
+    "mantle": "#e7ebf0",
+    "maroon": "#a82828",
+    "mauve": "#8878ba",
+    "ok": "#3d9a3d",
+    "orange": "#e87020",
+    "overlay0": "#b7bbc0",
+    "overlay1": "#9ca5ae",
+    "overlay2": "#818f9c",
+    "peach": "#cf821a",
+    "pink": "#a878a8",
+    "red": "#c73838",
+    "rosewater": "#c88888",
+    "sapphire": "#3d88ba",
+    "sky": "#5c9ad4",
+    "subtext0": "#2f3d48",
+    "subtext1": "#1f2833",
+    "surface0": "#d7dbe0",
+    "surface1": "#cfd3d8",
+    "surface2": "#c7cbd0",
+    "teal": "#2a8e8e",
+    "text": "#0f1318",
+    "warning": "#e87020",
+    "yellow": "#c4a820"
+  },
+  "theme": {
+    "primary": {
+      "dark": "blue",
+      "light": "blue"
+    },
+    "secondary": {
+      "dark": "mauve",
+      "light": "mauve"
+    },
+    "accent": {
+      "dark": "orange",
+      "light": "orange"
+    },
+    "error": {
+      "dark": "red",
+      "light": "red"
+    },
+    "warning": {
+      "dark": "yellow",
+      "light": "yellow"
+    },
+    "success": {
+      "dark": "green",
+      "light": "green"
+    },
+    "info": {
+      "dark": "blue",
+      "light": "blue"
+    },
+    "text": {
+      "dark": "text",
+      "light": "text"
+    },
+    "textMuted": {
+      "dark": "subtext0",
+      "light": "subtext0"
+    },
+    "background": {
+      "dark": "base",
+      "light": "base"
+    },
+    "backgroundPanel": {
+      "dark": "mantle",
+      "light": "mantle"
+    },
+    "backgroundElement": {
+      "dark": "surface0",
+      "light": "surface0"
+    },
+    "border": {
+      "dark": "overlay1",
+      "light": "overlay1"
+    },
+    "borderActive": {
+      "dark": "blue",
+      "light": "blue"
+    },
+    "borderSubtle": {
+      "dark": "surface1",
+      "light": "surface1"
+    },
+    "diffAdded": {
+      "dark": "green",
+      "light": "green"
+    },
+    "diffRemoved": {
+      "dark": "red",
+      "light": "red"
+    },
+    "diffContext": {
+      "dark": "subtext0",
+      "light": "subtext0"
+    },
+    "diffHunkHeader": {
+      "dark": "overlay2",
+      "light": "overlay2"
+    },
+    "diffHighlightAdded": {
+      "dark": "green",
+      "light": "green"
+    },
+    "diffHighlightRemoved": {
+      "dark": "red",
+      "light": "red"
+    },
+    "diffAddedBg": {
+      "dark": "surface0",
+      "light": "surface0"
+    },
+    "diffRemovedBg": {
+      "dark": "surface0",
+      "light": "surface0"
+    },
+    "diffContextBg": {
+      "dark": "base",
+      "light": "base"
+    },
+    "diffLineNumber": {
+      "dark": "overlay0",
+      "light": "overlay0"
+    },
+    "diffAddedLineNumberBg": {
+      "dark": "surface0",
+      "light": "surface0"
+    },
+    "diffRemovedLineNumberBg": {
+      "dark": "surface0",
+      "light": "surface0"
+    },
+    "markdownText": {
+      "dark": "text",
+      "light": "text"
+    },
+    "markdownHeading": {
+      "dark": "blue",
+      "light": "blue"
+    },
+    "markdownLink": {
+      "dark": "blue",
+      "light": "blue"
+    },
+    "markdownLinkText": {
+      "dark": "teal",
+      "light": "teal"
+    },
+    "markdownCode": {
+      "dark": "green",
+      "light": "green"
+    },
+    "markdownBlockQuote": {
+      "dark": "overlay2",
+      "light": "overlay2"
+    },
+    "markdownEmph": {
+      "dark": "text",
+      "light": "text"
+    },
+    "markdownStrong": {
+      "dark": "text",
+      "light": "text"
+    },
+    "markdownHorizontalRule": {
+      "dark": "overlay1",
+      "light": "overlay1"
+    },
+    "markdownListItem": {
+      "dark": "blue",
+      "light": "blue"
+    },
+    "markdownListEnumeration": {
+      "dark": "orange",
+      "light": "orange"
+    },
+    "markdownImage": {
+      "dark": "blue",
+      "light": "blue"
+    },
+    "markdownImageText": {
+      "dark": "teal",
+      "light": "teal"
+    },
+    "markdownCodeBlock": {
+      "dark": "text",
+      "light": "text"
+    },
+    "syntaxComment": {
+      "dark": "overlay2",
+      "light": "overlay2"
+    },
+    "syntaxKeyword": {
+      "dark": "mauve",
+      "light": "mauve"
+    },
+    "syntaxFunction": {
+      "dark": "blue",
+      "light": "blue"
+    },
+    "syntaxVariable": {
+      "dark": "text",
+      "light": "text"
+    },
+    "syntaxString": {
+      "dark": "green",
+      "light": "green"
+    },
+    "syntaxNumber": {
+      "dark": "orange",
+      "light": "orange"
+    },
+    "syntaxType": {
+      "dark": "teal",
+      "light": "teal"
+    },
+    "syntaxOperator": {
+      "dark": "blue",
+      "light": "blue"
+    },
+    "syntaxPunctuation": {
+      "dark": "subtext0",
+      "light": "subtext0"
+    }
+  }
+}

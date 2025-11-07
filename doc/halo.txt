@@ -1,0 +1,499 @@
+*halo.txt*	A Neovim colorscheme inspired by the Halo video game franchise
+
+Author: wjpin
+License: MIT
+Version: 1.0.0
+
+==============================================================================
+CONTENTS                                                        *halo-contents*
+
+    1. Introduction .................... |halo-introduction|
+    2. Installation .................... |halo-installation|
+    3. Usage ........................... |halo-usage|
+    4. Configuration ................... |halo-configuration|
+    5. Variants ........................ |halo-variants|
+    6. API ............................. |halo-api|
+    7. Commands ........................ |halo-commands|
+    8. Integrations .................... |halo-integrations|
+    9. Customization ................... |halo-customization|
+   10. FAQ ............................. |halo-faq|
+
+==============================================================================
+1. INTRODUCTION                                             *halo-introduction*
+
+Halo.nvim is a colorscheme plugin for Neovim inspired by the iconic Halo
+video game franchise. It features 8 unique variants across 4 legendary
+factions (UNSC, Covenant, Forerunner, Banished) in both light and dark modes.
+
+Features:
+  - 8 unique color variants
+  - 300+ highlight groups
+  - Extensive plugin support (40+ plugins)
+  - Highly configurable
+  - Performance optimized
+  - Semantic faction-themed colors
+
+==============================================================================
+2. INSTALLATION                                             *halo-installation*
+
+Using lazy.nvim: >lua
+    {
+      "wjpin/halo.nvim",
+      lazy = false,
+      priority = 1000,
+      config = function()
+        require("halo").setup({
+          variant = "auto",
+        })
+        vim.cmd.colorscheme("halo")
+      end,
+    }
+<
+
+Using packer.nvim: >lua
+    use {
+      "wjpin/halo.nvim",
+      config = function()
+        require("halo").setup({
+          variant = "auto",
+        })
+        vim.cmd.colorscheme("halo")
+      end
+    }
+<
+
+Using vim-plug: >vim
+    Plug 'wjpin/halo.nvim'
+
+    lua << EOF
+    require("halo").setup({
+      variant = "auto",
+    })
+    EOF
+    colorscheme halo
+<
+
+==============================================================================
+3. USAGE                                                           *halo-usage*
+
+Basic setup with defaults: >lua
+    require("halo").setup()
+    vim.cmd.colorscheme("halo")
+<
+
+Load a specific variant: >lua
+    require("halo").setup({
+      variant = "covenant-dark",
+    })
+    vim.cmd.colorscheme("halo")
+<
+
+Or use variant-specific colorscheme: >vim
+    colorscheme halo-forerunner-dark
+<
+
+==============================================================================
+4. CONFIGURATION                                           *halo-configuration*
+
+Default configuration: >lua
+    require("halo").setup({
+      variant = "auto",  -- Variant selection
+      background = {
+        light = "unsc-light",
+        dark = "unsc-dark",
+      },
+      transparent_background = false,
+      term_colors = true,
+      dim_inactive = {
+        enabled = false,
+        shade = "dark",
+        percentage = 0.15,
+      },
+      no_italic = false,
+      no_bold = false,
+      no_underline = false,
+      styles = {
+        comments = { "italic" },
+        conditionals = { "italic" },
+        loops = {},
+        functions = {},
+        keywords = {},
+        strings = {},
+        variables = {},
+        numbers = {},
+        booleans = {},
+        properties = {},
+        types = {},
+        operators = {},
+      },
+      color_overrides = {},
+      custom_highlights = {},
+      default_integrations = true,
+      integrations = {
+        -- See |halo-integrations|
+      },
+      compile = {
+        enabled = false,
+        path = vim.fn.stdpath("cache") .. "/halo",
+        suffix = "_compiled",
+      },
+    })
+<
+
+                                                           *halo-config-variant*
+variant~
+  Type: string
+  Default: `"auto"`
+
+  Select which variant to use. Available options:
+  - `"auto"` - Uses background option to determine variant
+  - `"unsc-dark"` - UNSC dark theme
+  - `"unsc-light"` - UNSC light theme
+  - `"covenant-dark"` - Covenant dark theme
+  - `"covenant-light"` - Covenant light theme
+  - `"forerunner-dark"` - Forerunner dark theme
+  - `"forerunner-light"` - Forerunner light theme
+  - `"banished-dark"` - Banished dark theme
+  - `"banished-light"` - Banished light theme
+
+                                                       *halo-config-background*
+background~
+  Type: table
+  Default: `{ light = "unsc-light", dark = "unsc-dark" }`
+
+  When variant is set to `"auto"`, these variants will be used based on
+  |'background'|.
+
+                                           *halo-config-transparent_background*
+transparent_background~
+  Type: boolean
+  Default: `false`
+
+  Disables setting the background color. Useful for terminal transparency.
+
+                                                      *halo-config-term_colors*
+term_colors~
+  Type: boolean
+  Default: `true`
+
+  Sets terminal colors (e.g., |g:terminal_color_0|).
+
+                                                     *halo-config-dim_inactive*
+dim_inactive~
+  Type: table
+  Default: `{ enabled = false, shade = "dark", percentage = 0.15 }`
+
+  Configuration for dimming inactive windows.
+
+                                                         *halo-config-no_italic*
+                                                           *halo-config-no_bold*
+                                                      *halo-config-no_underline*
+no_italic, no_bold, no_underline~
+  Type: boolean
+  Default: `false`
+
+  Force disable the respective styles globally.
+
+                                                            *halo-config-styles*
+styles~
+  Type: table
+  Default: See |halo-configuration|
+
+  Customize styles for specific syntax groups. Each style can be a table
+  containing any of: `"bold"`, `"italic"`, `"underline"`, `"strikethrough"`.
+
+                                                   *halo-config-color_overrides*
+color_overrides~
+  Type: table
+  Default: `{}`
+
+  Override colors for specific variants. Example: >lua
+    color_overrides = {
+      ["unsc-dark"] = {
+        green = "#7ba428",
+      },
+    }
+<
+
+                                                  *halo-config-custom_highlights*
+custom_highlights~
+  Type: table or function
+  Default: `{}`
+
+  Override specific highlight groups. Can be a table or function. Example: >lua
+    custom_highlights = function(colors)
+      return {
+        Comment = { fg = colors.overlay2, style = { "italic" } },
+      }
+    end
+<
+
+                                                *halo-config-default_integrations*
+default_integrations~
+  Type: boolean
+  Default: `true`
+
+  Enable default plugin integrations.
+
+                                                     *halo-config-integrations*
+integrations~
+  Type: table
+  Default: See |halo-integrations|
+
+  Enable or configure specific plugin integrations.
+
+                                                          *halo-config-compile*
+compile~
+  Type: table
+  Default: `{ enabled = false, path = "...", suffix = "_compiled" }`
+
+  Configuration for compiled colorscheme caching.
+
+==============================================================================
+5. VARIANTS                                                     *halo-variants*
+
+                                                             *halo-variant-unsc*
+UNSC (United Nations Space Command)~
+  Military greens, MJOLNIR HUD blues, and tactical displays.
+  - `unsc-dark` - Deep military dark with olive drab accents
+  - `unsc-light` - Light tactical interface with sage green tones
+
+                                                         *halo-variant-covenant*
+Covenant~
+  Alien purples, plasma glows, and energy shields.
+  - `covenant-dark` - Deep purple with plasma pink and energy blue
+  - `covenant-light` - Soft lavender with ethereal glows
+
+                                                       *halo-variant-forerunner*
+Forerunner~
+  Ancient oranges, sentinel golds, and hard-light blues.
+  - `forerunner-dark` - Obsidian black with sentinel orange accents
+  - `forerunner-light` - Bright constructor whites with golden highlights
+
+                                                         *halo-variant-banished*
+Banished~
+  War reds, brutish grays, and molten oranges.
+  - `banished-dark` - Deep war red with molten orange
+  - `banished-light` - Combat gray with blood red highlights
+
+==============================================================================
+6. API                                                               *halo-api*
+
+                                                                  *halo.setup()*
+halo.setup({config})
+    Setup function that must be called before loading the colorscheme.
+
+    Parameters: ~
+      {config} (table|nil) Configuration table, see |halo-configuration|
+
+    Usage: ~
+      >lua
+        require("halo").setup({
+          variant = "covenant-dark",
+        })
+      <
+
+                                                                   *halo.load()*
+halo.load()
+    Load the colorscheme with the current configuration.
+
+    Usage: ~
+      >lua
+        require("halo").load()
+      <
+
+                                                             *halo.get_colors()*
+halo.get_colors()
+    Get the current color palette.
+
+    Returns: ~
+      table: Color palette table
+
+    Usage: ~
+      >lua
+        local colors = require("halo").get_colors()
+        print(colors.green)  -- "#6b8e23"
+      <
+
+                                                                *halo.compile()*
+halo.compile()
+    Compile the colorscheme for better performance. This creates cached
+    versions of the colorscheme.
+
+    Usage: ~
+      >lua
+        require("halo").compile()
+      <
+
+                                                                  *halo.clean()*
+halo.clean()
+    Clean compiled colorscheme files.
+
+    Usage: ~
+      >lua
+        require("halo").clean()
+      <
+
+==============================================================================
+7. COMMANDS                                                     *halo-commands*
+
+                                                                *:HaloCompile*
+:HaloCompile
+    Compile the colorscheme for improved performance.
+
+                                                                  *:HaloClean*
+:HaloClean
+    Remove compiled colorscheme files.
+
+==============================================================================
+8. INTEGRATIONS                                             *halo-integrations*
+
+Halo.nvim includes built-in support for many popular plugins:
+
+Completion: ~
+  - nvim-cmp
+  - coq_nvim
+
+LSP: ~
+  - native LSP
+  - lspsaga
+  - trouble.nvim
+  - null-ls
+  - symbols-outline
+
+Git: ~
+  - gitsigns.nvim
+  - neogit
+  - diffview.nvim
+  - git-conflict.nvim
+
+Treesitter: ~
+  - nvim-treesitter
+  - nvim-treesitter-context
+
+Fuzzy Finders: ~
+  - telescope.nvim
+  - fzf-lua
+
+File Explorers: ~
+  - nvim-tree.lua
+  - neo-tree.nvim
+  - oil.nvim
+
+UI: ~
+  - lualine
+  - bufferline
+  - alpha-nvim
+  - dashboard-nvim
+  - which-key.nvim
+  - noice.nvim
+  - lazy.nvim
+  - mason.nvim
+
+Utilities: ~
+  - indent-blankline
+  - mini.nvim
+  - nvim-notify
+  - nvim-navic
+
+Configure integrations: >lua
+    require("halo").setup({
+      integrations = {
+        telescope = true,
+        nvimtree = true,
+        cmp = true,
+        gitsigns = true,
+        treesitter = true,
+        native_lsp = {
+          enabled = true,
+          virtual_text = {
+            errors = { "italic" },
+          },
+        },
+        indent_blankline = {
+          enabled = true,
+          colored_indent_levels = false,
+        },
+      },
+    })
+<
+
+==============================================================================
+9. CUSTOMIZATION                                           *halo-customization*
+
+Override Colors ~
+>lua
+    require("halo").setup({
+      color_overrides = {
+        ["unsc-dark"] = {
+          green = "#7ba428",  -- Brighter olive
+          blue = "#6b8fa0",   -- Lighter blue
+        },
+      },
+    })
+<
+
+Custom Highlights ~
+>lua
+    require("halo").setup({
+      custom_highlights = function(colors)
+        return {
+          -- Make line numbers more subtle
+          LineNr = { fg = colors.overlay0 },
+          
+          -- Brighter cursor line
+          CursorLine = { bg = colors.surface1 },
+          
+          -- Custom Treesitter
+          ["@variable.builtin"] = { fg = colors.red, style = { "italic" } },
+        }
+      end,
+    })
+<
+
+Transparent Background ~
+>lua
+    require("halo").setup({
+      transparent_background = true,
+    })
+<
+
+Dim Inactive Windows ~
+>lua
+    require("halo").setup({
+      dim_inactive = {
+        enabled = true,
+        shade = "dark",
+        percentage = 0.20,
+      },
+    })
+<
+
+==============================================================================
+10. FAQ                                                             *halo-faq*
+
+Q: How do I switch between light and dark modes?
+A: Set `variant = "auto"` and toggle |'background'|: >vim
+    set background=dark  " or light
+<
+
+Q: Can I use this with terminal Vim?
+A: Halo.nvim is designed specifically for Neovim and requires Neovim's
+   true color support. It will not work with terminal Vim.
+
+Q: How do I compile for better performance?
+A: Run |:HaloCompile| or set `compile.enabled = true` in your configuration.
+
+Q: Why are there "undefined global vim" warnings?
+A: These are expected linter warnings for Neovim Lua files and do not
+   affect functionality.
+
+Q: Can I create my own variant?
+A: Yes! You can override colors using |halo-config-color_overrides| or
+   create a new palette file in `lua/halo/palettes/`.
+
+Q: How do I update the colorscheme without restarting?
+A: Simply run `:colorscheme halo` or `:lua require("halo").load()` again.
+
+==============================================================================
+vim:tw=78:ts=8:ft=help:norl:
